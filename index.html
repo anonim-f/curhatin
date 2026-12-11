@@ -1,0 +1,2470 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>curhat.in</title>
+    <meta
+      name="description"
+      content="Website curhat anonim 100% tanpa login, tanpa nama, dan tanpa jejak."
+    />
+    <meta property="og:title" content="curhat.in" />
+    <meta
+      property="og:description"
+      content="Website curhat anonim 100% tanpa login, tanpa nama, dan tanpa jejak."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #fafaf9;
+        color: #18181b;
+        font-family: Arial, Helvetica, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 48px 20px 56px;
+      }
+
+      /* Header */
+      .header {
+        margin-bottom: 32px;
+      }
+
+      .logo {
+        display: inline-block;
+        margin: 0;
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        color: #18181b;
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .logo-accent {
+        color: #ff5c1a;
+      }
+
+      /* Card */
+      .card {
+        background-color: #ffffff;
+        border: 1px solid #e7e5e4;
+        border-radius: 10px;
+        padding: 18px;
+      }
+
+      /* Composer */
+      .composer {
+        margin-bottom: 40px;
+      }
+
+      .composer-textarea {
+        width: 100%;
+        min-height: 108px;
+        padding: 12px 14px;
+        border: 1px solid #e7e5e4;
+        border-radius: 8px;
+        background-color: #fafaf9;
+        color: #18181b;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 15px;
+        line-height: 1.55;
+        resize: vertical;
+        outline: none;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .composer-textarea::placeholder {
+        color: #a1a1aa;
+      }
+
+      .composer-textarea:focus {
+        border-color: #ff5c1a;
+        background-color: #ffffff;
+      }
+
+      .composer-error {
+        display: none;
+        margin: 8px 0 0;
+        font-size: 12px;
+        color: #dc2626;
+      }
+
+      .composer-error.visible {
+        display: block;
+      }
+
+      .composer-note {
+        margin: 10px 0 0;
+        font-size: 12px;
+        line-height: 1.45;
+        color: #71717a;
+      }
+
+      .admin-toggle-row {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+        font-size: 13px;
+        color: #3f3f46;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .admin-toggle-row.visible {
+        display: flex;
+      }
+
+      .admin-toggle-row.is-comment-toggle {
+        margin-top: 0;
+        font-size: 12px;
+      }
+
+      .admin-toggle-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+
+      .admin-toggle-row input {
+        width: 16px;
+        height: 16px;
+        accent-color: #ff5c1a;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        width: 100%;
+        min-height: 44px;
+        margin-top: 12px;
+        padding: 11px 16px;
+        background-color: #ff5c1a;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+      }
+
+      .btn-primary:hover {
+        background-color: #e84e10;
+      }
+
+      .btn-primary:active {
+        transform: scale(0.99);
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+
+      .btn-primary:focus-visible,
+      .btn-action:focus-visible,
+      .btn-report:focus-visible,
+      .btn-secondary:focus-visible,
+      .btn-delete:focus-visible,
+      .btn-comment-send:focus-visible {
+        outline: 2px solid #ff5c1a;
+        outline-offset: 2px;
+      }
+
+      /* Feed */
+      .feed-title {
+        margin: 0 0 16px;
+        font-size: 14px;
+        font-weight: 700;
+        color: #52525b;
+      }
+
+      .feed-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .feed-empty {
+        text-align: center;
+        padding: 36px 20px;
+        font-size: 14px;
+        color: #71717a;
+        background-color: #ffffff;
+        border: 1px solid #e7e5e4;
+        border-radius: 10px;
+      }
+
+      .btn-load-more {
+        display: none;
+        width: 100%;
+        min-height: 44px;
+        margin-top: 16px;
+        padding: 11px 16px;
+        background-color: #ffffff;
+        color: #18181b;
+        border: 1px solid #e7e5e4;
+        border-radius: 10px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      }
+
+      .btn-load-more.visible {
+        display: block;
+      }
+
+      .btn-load-more:hover:not(:disabled) {
+        background-color: #f4f4f5;
+        border-color: #d6d3d1;
+      }
+
+      .btn-load-more:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+
+      .btn-load-more:focus-visible {
+        outline: 2px solid #ff5c1a;
+        outline-offset: 2px;
+      }
+
+      .post-card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .post-card.is-admin-card {
+        background-color: #fffbeb;
+        border-color: #fde68a;
+      }
+
+      .post-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+      }
+
+      .post-author-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .post-author {
+        font-weight: 700;
+        color: #3f3f46;
+      }
+
+      .post-author.is-admin-author {
+        color: #92400e;
+      }
+
+      .admin-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 7px;
+        background-color: #fef3c7;
+        color: #92400e;
+        border: 1px solid #f59e0b;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+
+      .post-time {
+        color: #71717a;
+        font-variant-numeric: tabular-nums;
+        flex-shrink: 0;
+      }
+
+      .post-body {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.6;
+        color: #18181b;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .post-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-top: 4px;
+      }
+
+      .post-actions-left {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .btn-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 36px;
+        padding: 6px 10px;
+        background-color: #fafaf9;
+        border: 1px solid #e7e5e4;
+        border-radius: 8px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        color: #18181b;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      }
+
+      .btn-action:hover:not(:disabled) {
+        background-color: #f4f4f5;
+        border-color: #d6d3d1;
+      }
+
+      .btn-action:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+
+      .btn-action.active {
+        background-color: #fff7ed;
+        border-color: #ff5c1a;
+        color: #c2410c;
+      }
+
+      .btn-action:disabled {
+        cursor: default;
+      }
+
+      .btn-report {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        min-height: 36px;
+        padding: 6px 8px;
+        background-color: transparent;
+        border: none;
+        border-radius: 8px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        color: #71717a;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .btn-report:hover {
+        color: #18181b;
+        background-color: #f4f4f5;
+      }
+
+      /* Comments */
+      .comments-section {
+        margin-top: 4px;
+        padding-top: 12px;
+        border-top: 1px solid #f0efed;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .comments-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .comments-empty {
+        font-size: 12px;
+        color: #71717a;
+        margin: 0;
+      }
+
+      .comment-item {
+        padding: 9px 11px;
+        background-color: #fafaf9;
+        border: 1px solid #f0efed;
+        border-radius: 8px;
+        font-size: 13px;
+      }
+
+      .comment-item.is-admin-comment {
+        background-color: #fffbeb;
+        border-color: #fde68a;
+      }
+
+      .comment-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 4px;
+        font-size: 11px;
+      }
+
+      .comment-body {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.45;
+        color: #18181b;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .comment-form {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .comment-input {
+        flex: 1;
+        min-width: 0;
+        min-height: 38px;
+        padding: 8px 11px;
+        border: 1px solid #e7e5e4;
+        border-radius: 8px;
+        background-color: #fafaf9;
+        color: #18181b;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 13px;
+        outline: none;
+      }
+
+      .comment-input:focus {
+        border-color: #ff5c1a;
+        background-color: #ffffff;
+      }
+
+      .btn-comment-send {
+        flex-shrink: 0;
+        min-height: 38px;
+        padding: 8px 14px;
+        background-color: #ff5c1a;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn-comment-send:hover {
+        background-color: #e84e10;
+      }
+
+      .btn-comment-send:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+
+      .comment-feedback {
+        margin: 0;
+        font-size: 12px;
+        color: #ff5c1a;
+        font-weight: 700;
+      }
+
+      .comment-hint {
+        margin: 0;
+        font-size: 11px;
+        line-height: 1.4;
+        color: #71717a;
+      }
+
+      /* Hidden Admin Panel */
+      .admin-panel {
+        display: none;
+        margin-bottom: 32px;
+      }
+
+      .admin-panel.visible {
+        display: block;
+      }
+
+      .admin-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .admin-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .admin-title-wrap {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .admin-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        color: #18181b;
+      }
+
+      .admin-report-pill {
+        display: none;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        background-color: #fff7ed;
+        color: #c2410c;
+        border: 1px solid #ff5c1a;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .admin-report-pill.visible {
+        display: inline-flex;
+      }
+
+      .admin-reports-section {
+        margin-bottom: 16px;
+      }
+
+      .admin-reports-empty {
+        margin: 0;
+        padding: 10px 12px;
+        background-color: #fafaf9;
+        border: 1px solid #e7e5e4;
+        border-radius: 8px;
+        font-size: 12px;
+        color: #71717a;
+      }
+
+      .admin-reports-box {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+        background-color: #fff7ed;
+        border: 1px solid #fdba74;
+        border-radius: 8px;
+      }
+
+      .admin-reports-heading {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 700;
+        color: #c2410c;
+      }
+
+      .admin-report-card {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+        background-color: #ffffff;
+        border: 1px solid #fed7aa;
+        border-radius: 8px;
+      }
+
+      .admin-report-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .admin-report-count {
+        font-weight: 700;
+        color: #c2410c;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .admin-report-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .admin-panel-link {
+        margin-left: auto;
+        padding: 0;
+        border: none;
+        background: transparent;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        color: #ff5c1a;
+        cursor: pointer;
+      }
+
+      .admin-panel-link:hover {
+        text-decoration: underline;
+      }
+
+      .btn-secondary {
+        min-height: 36px;
+        padding: 6px 12px;
+        background-color: #fafaf9;
+        color: #18181b;
+        border: 1px solid #e7e5e4;
+        border-radius: 8px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .btn-secondary:hover {
+        background-color: #f4f4f5;
+      }
+
+      .btn-secondary.full-width {
+        width: 100%;
+      }
+
+      .admin-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .admin-item {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px;
+        background-color: #fafaf9;
+        border: 1px solid #e7e5e4;
+        border-radius: 8px;
+      }
+
+      .admin-item-top {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .admin-item-text {
+        margin: 0;
+        width: 100%;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #18181b;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .admin-item-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .admin-comments-box {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 10px;
+        border-top: 1px solid #e7e5e4;
+      }
+
+      .admin-comment-row {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px;
+        background-color: #ffffff;
+        border: 1px solid #e7e5e4;
+        border-radius: 6px;
+      }
+
+      .admin-comment-text {
+        margin: 0;
+        width: 100%;
+        font-size: 13px;
+        line-height: 1.45;
+        color: #3f3f46;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .admin-comment-row .btn-delete {
+        align-self: flex-end;
+      }
+
+      .btn-delete {
+        flex-shrink: 0;
+        min-height: 34px;
+        padding: 6px 12px;
+        background-color: #ff5c1a;
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn-delete:hover {
+        background-color: #e84e10;
+      }
+
+      .btn-delete:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      /* Modals */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background-color: rgba(24, 24, 27, 0.45);
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-box {
+        width: 100%;
+        max-width: 360px;
+        background-color: #ffffff;
+        border: 1px solid #e7e5e4;
+        border-radius: 10px;
+        padding: 20px;
+      }
+
+      .modal-title {
+        margin: 0 0 10px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #18181b;
+      }
+
+      .modal-text {
+        margin: 0 0 16px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #3f3f46;
+      }
+
+      .modal-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid #e7e5e4;
+        border-radius: 8px;
+        background-color: #fafaf9;
+        color: #18181b;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        outline: none;
+      }
+
+      .modal-input:focus {
+        border-color: #ff5c1a;
+        background-color: #ffffff;
+      }
+
+      .modal-error {
+        display: none;
+        margin: 8px 0 0;
+        font-size: 12px;
+        color: #dc2626;
+      }
+
+      .modal-error.visible {
+        display: block;
+      }
+
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .btn-modal-primary {
+        min-height: 40px;
+        padding: 8px 16px;
+        background-color: #ff5c1a;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn-modal-primary:hover {
+        background-color: #e84e10;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <!-- Header -->
+      <header class="header">
+        <h1 class="logo" id="brandLogo">
+          curhat.<span class="logo-accent">in</span>
+        </h1>
+      </header>
+
+      <!-- Hidden Admin Panel -->
+      <section class="card admin-panel" id="adminPanel" aria-label="Panel Admin">
+        <div class="admin-header">
+          <div class="admin-title-wrap">
+            <h2 class="admin-title">Panel Admin</h2>
+            <span class="admin-report-pill" id="adminReportBadge"></span>
+          </div>
+          <div class="admin-header-actions">
+            <button type="button" class="btn-secondary" id="hideAdminBtn">
+              Sembunyikan
+            </button>
+            <button type="button" class="btn-secondary" id="logoutAdminBtn">
+              Keluar
+            </button>
+          </div>
+        </div>
+        <div class="admin-reports-section" id="adminReportsSection"></div>
+        <div class="admin-list" id="adminList"></div>
+      </section>
+
+      <!-- Composer Card -->
+      <section class="card composer" aria-label="Tulis curhatan">
+        <form id="curhatForm" novalidate>
+          <textarea
+            id="curhatInput"
+            class="composer-textarea"
+            placeholder="Ceritain yang lagi lu rasain..."
+            maxlength="2000"
+            aria-label="Ceritain yang lagi lu rasain"
+          ></textarea>
+          <p class="composer-error" id="composerError">
+            Tulis curhatan lu dulu sebelum kirim.
+          </p>
+          <p class="composer-note">
+            Curhatan disimpan di database publik dan bisa dibaca semua pengunjung & admin (tanpa nama atau identitas).
+          </p>
+          <div class="admin-toggle-row" id="adminToggleRow">
+            <label class="admin-toggle-label">
+              <input type="checkbox" id="postAsAdminToggle" />
+              <span>Posting sebagai ADMIN 👑</span>
+            </label>
+            <button type="button" class="admin-panel-link" id="openAdminPanelBtn">
+              Buka Panel
+            </button>
+          </div>
+          <button type="submit" class="btn-primary" id="submitBtn">Kirim</button>
+        </form>
+      </section>
+
+      <!-- Feed -->
+      <section aria-label="Curhatan terbaru">
+        <h2 class="feed-title">Curhatan terbaru</h2>
+        <div class="feed-list" id="feedList">
+          <div class="feed-empty">Memuat curhatan...</div>
+        </div>
+        <button type="button" class="btn-load-more" id="loadMoreBtn">
+          Muat lebih banyak
+        </button>
+      </section>
+    </main>
+
+    <!-- Report Alert Modal -->
+    <div
+      class="modal-backdrop"
+      id="alertModal"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="alertModalMessage"
+    >
+      <div class="modal-box">
+        <p class="modal-text" id="alertModalMessage">
+          Makasih, laporan lu udah masuk ke admin
+        </p>
+        <div class="modal-actions">
+          <button type="button" class="btn-modal-primary" id="alertCloseBtn">
+            Oke
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Password Modal -->
+    <div
+      class="modal-backdrop"
+      id="adminAuthModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="adminAuthTitle"
+    >
+      <div class="modal-box">
+        <h2 class="modal-title" id="adminAuthTitle">Masuk Admin</h2>
+        <form id="adminAuthForm">
+          <input
+            type="password"
+            id="adminPasswordInput"
+            class="modal-input"
+            placeholder="Masukkan password admin"
+            autocomplete="off"
+            aria-label="Password admin"
+          />
+          <p class="modal-error" id="adminAuthError">Password salah.</p>
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="adminAuthCancel">
+              Batal
+            </button>
+            <button type="submit" class="btn-modal-primary">Masuk</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module">
+      // ISI CONFIG FIREBASE LU DI SINI
+      const firebaseConfig = {
+        apiKey: 'AIzaSyCpSLR7MGx65W1Rl_P4WjgJcLS4tBa6F9I',
+        authDomain: 'peak-vine-kbvhw.firebaseapp.com',
+        projectId: 'peak-vine-kbvhw',
+        storageBucket: 'peak-vine-kbvhw.firebasestorage.app',
+        messagingSenderId: '558536728199',
+        appId: '1:558536728199:web:c1fb562dd032e8576aa222',
+        // Kosongkan string di bawah jika pakai project Firebase default sendiri
+        firestoreDatabaseId: 'ai-studio-curhatin-f63d9015-636a-48d4-a19a-be512c0df00f'
+      };
+
+      import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+      import {
+        getFirestore,
+        collection,
+        doc,
+        getDoc,
+        getDocs,
+        getDocFromServer,
+        setDoc,
+        addDoc,
+        updateDoc,
+        deleteDoc,
+        increment,
+        writeBatch,
+        query,
+        where,
+        orderBy,
+        limit,
+        startAfter,
+        onSnapshot,
+        serverTimestamp
+      } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+      const app = initializeApp(firebaseConfig);
+      const db = firebaseConfig.firestoreDatabaseId
+        ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
+        : getFirestore(app);
+
+      const OperationType = {
+        CREATE: 'create',
+        UPDATE: 'update',
+        DELETE: 'delete',
+        LIST: 'list',
+        GET: 'get',
+        WRITE: 'write'
+      };
+
+      function handleFirestoreError(error, operationType, path) {
+        const errInfo = {
+          error: error instanceof Error ? error.message : String(error),
+          authInfo: {
+            userId: null,
+            email: null,
+            emailVerified: null,
+            isAnonymous: true,
+            tenantId: null,
+            providerInfo: []
+          },
+          operationType,
+          path
+        };
+        console.error('Firestore Error: ', JSON.stringify(errInfo));
+        throw new Error(JSON.stringify(errInfo));
+      }
+
+      async function testConnection() {
+        try {
+          await getDocFromServer(doc(db, 'test', 'connection'));
+        } catch (error) {
+          if (error instanceof Error && error.message.includes('the client is offline')) {
+            console.error('Please check your Firebase configuration.');
+          }
+        }
+      }
+      testConnection();
+
+      const ADMIN_PASS = 'admin123';
+      const LIKED_KEY = 'curhat_in_liked_ids_v1';
+      const HUGGED_KEY = 'curhat_in_hugged_ids_v1';
+
+      // Status admin default: selalu false untuk semua pengunjung
+      let isAdmin = false;
+
+      const brandLogo = document.getElementById('brandLogo');
+      const curhatForm = document.getElementById('curhatForm');
+      const curhatInput = document.getElementById('curhatInput');
+      const submitBtn = document.getElementById('submitBtn');
+      const composerError = document.getElementById('composerError');
+      const adminToggleRow = document.getElementById('adminToggleRow');
+      const postAsAdminToggle = document.getElementById('postAsAdminToggle');
+      const feedList = document.getElementById('feedList');
+
+      const adminPanel = document.getElementById('adminPanel');
+      const adminReportBadge = document.getElementById('adminReportBadge');
+      const adminReportsSection = document.getElementById('adminReportsSection');
+      const adminList = document.getElementById('adminList');
+      const hideAdminBtn = document.getElementById('hideAdminBtn');
+      const logoutAdminBtn = document.getElementById('logoutAdminBtn');
+      const openAdminPanelBtn = document.getElementById('openAdminPanelBtn');
+
+      const alertModal = document.getElementById('alertModal');
+      const alertModalMessage = document.getElementById('alertModalMessage');
+      const alertCloseBtn = document.getElementById('alertCloseBtn');
+
+      const adminAuthModal = document.getElementById('adminAuthModal');
+      const adminAuthForm = document.getElementById('adminAuthForm');
+      const adminPasswordInput = document.getElementById('adminPasswordInput');
+      const adminAuthError = document.getElementById('adminAuthError');
+      const adminAuthCancel = document.getElementById('adminAuthCancel');
+
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+      const PAGE_SIZE = 100;
+      let latestPosts = [];
+      let olderPosts = [];
+      let reportedPosts = [];
+      let reportedUnsubscribe = null;
+      let posts = [];
+      let lastCursorDoc = null;
+      let hasMorePosts = false;
+      let isLoadingMore = false;
+      let isLoaded = false;
+      let isAdminPanelVisible = false;
+      let logoClickCount = 0;
+      let logoClickTimer = null;
+
+      // State UI untuk komentar dan interaksi per browser (bukan data postingan)
+      const openCommentIds = new Set();
+      const commentUnsubscribes = new Map();
+      const commentsByPost = new Map();
+      const commentDrafts = new Map();
+      const commentFeedback = new Map();
+      const commentAsAdminState = new Map();
+      const adminOpenComments = new Set();
+
+      function loadIdSet(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) return new Set(arr);
+          }
+        } catch (e) {
+          // Abaikan error storage
+        }
+        return new Set();
+      }
+
+      function saveIdSet(key, setObj) {
+        try {
+          localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
+        } catch (e) {
+          // Abaikan error storage
+        }
+      }
+
+      const likedPostIds = loadIdSet(LIKED_KEY);
+      const huggedPostIds = loadIdSet(HUGGED_KEY);
+
+      // Filter komentar negatif (case-insensitive & anti-sensor simbol/angka)
+      const NEGATIVE_PHRASES = [
+        'bunuh diri', 'bundir', 'mati aja', 'mati saja', 'mending mati',
+        'nyakitin diri', 'sakiti diri', 'lukai diri', 'gantung diri',
+        'loncat aja', 'minum racun', 'overdosis', 'awas lu', 'awas lo',
+        'gue cari lu', 'gua cari lu', 'salah sendiri', 'salah lu', 'salah lo',
+        'salah kamu', 'sok sedih', 'sok kuat', 'sok suci', 'otak udang',
+        'mental tempe', 'curhat mulu', 'ngemis perhatian', 'kurang bersyukur',
+        'gak bersyukur', 'ga bersyukur', 'tidak bersyukur', 'bikin malu',
+        'malu maluin', 'kasian deh', 'makan tuh', 'ga ada yang peduli',
+        'gak ada yang peduli', 'tidak ada yang peduli', 'nggak ada yang peduli',
+        'gaada yang peduli', 'gak ada yg peduli', 'ga ada yg peduli',
+        'gada yg peduli', 'gk ada yg peduli', 'semua benci', 'percuma hidup',
+        'sia sia hidup', 'gak ada harapan', 'ga ada harapan', 'tidak berguna',
+        'gak guna', 'ga guna', 'open bo', 'kirim foto', 'minta foto',
+        'liat foto', 'lihat foto', 'foto pribadi', 'foto lu', 'foto lo',
+        'foto kamu', 'fotonya dong', 'spill muka', 'spil muka', 'pap muka',
+        'pap badan', 'pap bugil', 'pap tt', 'pap tete', 'minta wa',
+        'nomor wa', 'no wa', 'minta ig', 'chat pribadi'
+      ];
+
+      const NEGATIVE_WORDS = [
+        'anjing', 'anjir', 'babi', 'monyet', 'bangsat', 'bajingan', 'keparat',
+        'kontol', 'memek', 'jembut', 'ngentot', 'entot', 'pepek', 'peler',
+        'toket', 'titit', 'tetek', 'pantek', 'pukimak', 'jancok', 'jancuk',
+        'cok', 'asu', 'goblok', 'goblog', 'tolol', 'bego', 'bodoh', 'dungu',
+        'idiot', 'oon', 'bloon', 'geblek', 'sampah', 'pecundang', 'bencong',
+        'banci', 'lonte', 'pelacur', 'jalang', 'sundal', 'kimak', 'tai',
+        'taik', 'berak', 'sialan', 'brengsek', 'kampret', 'bangke', 'setan',
+        'iblis', 'laknat', 'biadab', 'mampus', 'modar', 'fuck', 'shit',
+        'bitch', 'asshole', 'dick', 'pussy', 'bastard', 'slut', 'whore',
+        'stupid', 'moron', 'loser', 'lebay', 'caper', 'drama', 'dramatis',
+        'alay', 'rasain', 'syukurin', 'nyusahin', 'beban', 'lemah', 'cengeng',
+        'manja', 'payah', 'norak', 'kampungan', 'halu', 'jelek', 'gendut',
+        'burik', 'dekil', 'miskin', 'kere', 'gembel', 'cupu', 'culun',
+        'nolep', 'jijik', 'menjijikkan', 'memalukan', 'ngakak', 'wkwk',
+        'kwkw', 'awok', 'hahaha', 'ahahaha', 'silet', 'sayat', 'bunuh',
+        'matiin', 'habisin', 'hajar', 'gebuk', 'tonjok', 'seks', 'sex',
+        'bokep', 'porn', 'porno', 'bugil', 'telanjang', 'vcs', 'pap',
+        'colmek', 'coli', 'onani', 'masturbasi', 'horny', 'sange', 'birahi',
+        'ngaceng', 'nafsu', 'cabul', 'mesum', 'perkosa', 'rape'
+      ];
+
+      function normalizeLeet(str) {
+        return str
+          .replace(/0/g, 'o')
+          .replace(/1/g, 'i')
+          .replace(/3/g, 'e')
+          .replace(/4/g, 'a')
+          .replace(/5/g, 's')
+          .replace(/6/g, 'g')
+          .replace(/7/g, 't')
+          .replace(/8/g, 'b')
+          .replace(/9/g, 'g')
+          .replace(/@/g, 'a')
+          .replace(/\$/g, 's')
+          .replace(/!/g, 'i');
+      }
+
+      function collapseRepeats(str) {
+        return str.replace(/(.)\1+/g, '$1');
+      }
+
+      function isNegativeComment(rawText) {
+        const lower = rawText.toLowerCase();
+        const leet = normalizeLeet(lower);
+        const spaced = leet.replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+        const squished = spaced.replace(/\s+/g, '');
+
+        for (const phrase of NEGATIVE_PHRASES) {
+          const phraseRegex = new RegExp('(?:^|\\s)' + phrase.replace(/\s+/g, '\\s+') + '(?:$|\\s)');
+          if (phraseRegex.test(spaced)) {
+            return true;
+          }
+          const phraseSquished = phrase.replace(/\s+/g, '');
+          if (phraseSquished.length >= 8 && squished.includes(phraseSquished)) {
+            return true;
+          }
+        }
+
+        const tokens = spaced.split(' ').filter(Boolean);
+        for (const token of tokens) {
+          const collapsed = collapseRepeats(token);
+          if (
+            token.includes('wkwk') ||
+            token.includes('kwkw') ||
+            token.includes('awok') ||
+            /hahaha/.test(token)
+          ) {
+            return true;
+          }
+          for (const word of NEGATIVE_WORDS) {
+            if (token === word || collapsed === collapseRepeats(word)) {
+              return true;
+            }
+          }
+        }
+
+        // Cek token yang disensor dengan simbol/tanda baca seperti b*d*h atau b.o.d.o.h
+        const rawTokens = lower.split(/\s+/).filter(Boolean);
+        for (const rawTok of rawTokens) {
+          const strippedEdge = rawTok.replace(/^[,!?;:'"()[\]{}]+|[,!?;:'"()[\]{}]+$/g, '');
+          if (!/[*#?._\-]/.test(strippedEdge)) continue;
+
+          const leetTok = normalizeLeet(strippedEdge);
+          const alphaCount = (leetTok.match(/[a-z]/g) || []).length;
+          if (alphaCount < 2 || leetTok.length < 3) continue;
+
+          let patternStr = '^';
+          for (const ch of leetTok) {
+            if (/[*#?]/.test(ch)) {
+              patternStr += '[a-z]{1,2}';
+            } else if (/[._\-]/.test(ch)) {
+              patternStr += '[a-z]{0,2}';
+            } else if (/[a-z]/.test(ch)) {
+              patternStr += ch;
+            }
+          }
+          patternStr += '$';
+
+          const regex = new RegExp(patternStr);
+          for (const word of NEGATIVE_WORDS) {
+            if (regex.test(word)) {
+              return true;
+            }
+          }
+        }
+
+        return false;
+      }
+
+      const SEED_POSTS = [
+        {
+          id: 'seed-3',
+          isi: 'Gaji baru masuk kemarin, hari ini udah abis lagi buat bayar ini itu. Mau beli kopi atau jajan yang agak mahalan dikit aja mikirnya panjang banget. Kapan ya bisa ngerasa aman soal duit.'
+        },
+        {
+          id: 'seed-2',
+          isi: 'Udah hampir setahun suka sama orang yang tiap hari ketemu, tapi gak berani ngomong apa-apa. Takut kalau jujur malah jadi canggung dan gak bisa ngobrol santai kayak sekarang lagi.'
+        },
+        {
+          id: 'seed-1',
+          isi: 'Capek banget jadi anak pertama. Dari kecil dituntut ngalah terus, udah gede dituntut jadi sandaran keluarga. Kadang pengen bilang kalau gue juga lagi gak baik-baik aja, tapi takut bikin orang rumah kepikiran.'
+        }
+      ];
+
+      async function migrateLegacyPostsIfNeeded() {
+        const migratedRef = doc(db, 'meta', 'migrated_posts_to_curhat');
+        let migratedSnap;
+        try {
+          migratedSnap = await getDoc(migratedRef);
+        } catch (error) {
+          handleFirestoreError(error, OperationType.GET, 'meta/migrated_posts_to_curhat');
+        }
+
+        if (migratedSnap && migratedSnap.exists()) {
+          return;
+        }
+
+        try {
+          const oldSnap = await getDocs(query(collection(db, 'posts'), limit(100)));
+          if (oldSnap.docs.length > 0) {
+            const oldIds = new Set(oldSnap.docs.map((d) => d.id));
+
+            for (const oldDoc of oldSnap.docs) {
+              const oldData = oldDoc.data();
+              const textVal = typeof oldData.text === 'string' ? oldData.text.trim() : '';
+              if (!textVal) continue;
+
+              const targetRef = doc(db, 'curhat', oldDoc.id);
+              const targetSnap = await getDoc(targetRef);
+              if (!targetSnap.exists()) {
+                await setDoc(targetRef, {
+                  isi: textVal.slice(0, 2000),
+                  waktu: oldData.createdAt || serverTimestamp(),
+                  like:
+                    typeof oldData.likes === 'number' && oldData.likes >= 0
+                      ? Math.floor(oldData.likes)
+                      : 0,
+                  laporCount: 0,
+                  peluk: 0,
+                  komentarCount: 0,
+                  isAdmin: false
+                });
+              }
+            }
+
+            // Jika sebelumnya admin pernah menghapus sebagian seed di koleksi lama, hormati penghapusan tersebut
+            for (const seedId of ['seed-1', 'seed-2', 'seed-3']) {
+              if (!oldIds.has(seedId)) {
+                const seedRef = doc(db, 'curhat', seedId);
+                const seedSnap = await getDoc(seedRef);
+                if (seedSnap.exists()) {
+                  const sData = seedSnap.data();
+                  if (sData.like === 0 && sData.peluk === 0 && sData.komentarCount === 0) {
+                    await deleteDoc(seedRef);
+                  }
+                }
+              }
+            }
+
+            const seedMetaRef = doc(db, 'meta', 'seed_curhat');
+            const seedMetaSnap = await getDoc(seedMetaRef);
+            if (!seedMetaSnap.exists()) {
+              await setDoc(seedMetaRef, { initialized: true });
+            }
+          }
+
+          await setDoc(migratedRef, { initialized: true });
+        } catch (error) {
+          handleFirestoreError(error, OperationType.WRITE, 'meta/migrated_posts_to_curhat');
+        }
+      }
+
+      async function seedInitialPostsIfNeeded() {
+        const seedMetaRef = doc(db, 'meta', 'seed_curhat');
+        let seedMetaSnap;
+        try {
+          seedMetaSnap = await getDoc(seedMetaRef);
+        } catch (error) {
+          handleFirestoreError(error, OperationType.GET, 'meta/seed_curhat');
+        }
+
+        if (seedMetaSnap && seedMetaSnap.exists()) {
+          return;
+        }
+
+        try {
+          await setDoc(seedMetaRef, { initialized: true });
+          for (const item of SEED_POSTS) {
+            await setDoc(doc(db, 'curhat', item.id), {
+              isi: item.isi,
+              waktu: serverTimestamp(),
+              like: 0,
+              laporCount: 0,
+              peluk: 0,
+              komentarCount: 0,
+              isAdmin: false
+            });
+          }
+        } catch (error) {
+          handleFirestoreError(error, OperationType.WRITE, 'meta/seed_curhat');
+        }
+      }
+
+      function toMillis(ts) {
+        if (!ts) return Date.now();
+        if (typeof ts.toMillis === 'function') return ts.toMillis();
+        if (typeof ts === 'number') return ts;
+        return Date.now();
+      }
+
+      function formatRelativeTime(timestampMs) {
+        const diffSec = Math.max(0, Math.floor((Date.now() - timestampMs) / 1000));
+        if (diffSec < 60) return 'Baru saja';
+        const diffMin = Math.floor(diffSec / 60);
+        if (diffMin < 60) return diffMin + 'm lalu';
+        const diffHour = Math.floor(diffMin / 60);
+        if (diffHour < 24) return diffHour + 'j lalu';
+        const diffDay = Math.floor(diffHour / 24);
+        return diffDay + 'h lalu';
+      }
+
+      function createAuthorHeader(authorIsAdmin) {
+        const wrap = document.createElement('span');
+        wrap.className = 'post-author-wrap';
+
+        if (authorIsAdmin === true) {
+          const badge = document.createElement('span');
+          badge.className = 'admin-badge';
+          badge.textContent = 'ADMIN 👑';
+          wrap.appendChild(badge);
+        } else {
+          const label = document.createElement('span');
+          label.className = 'post-author';
+          label.textContent = 'Anonim';
+          wrap.appendChild(label);
+        }
+
+        return wrap;
+      }
+
+      function subscribeCommentsForPost(postId) {
+        if (commentUnsubscribes.has(postId)) return;
+
+        const q = query(
+          collection(db, 'curhat', postId, 'komentar'),
+          orderBy('waktu', 'asc'),
+          limit(100)
+        );
+
+        const unsub = onSnapshot(
+          q,
+          (snapshot) => {
+            const list = snapshot.docs.map((d) => {
+              const data = d.data({ serverTimestamps: 'estimate' });
+              return {
+                id: d.id,
+                isi: data.isi || '',
+                waktuMs: toMillis(data.waktu),
+                isAdmin: data.isAdmin === true
+              };
+            });
+            commentsByPost.set(postId, list);
+            updateCommentListDOM(postId);
+            if (isAdmin && adminOpenComments.has(postId)) {
+              renderAdmin();
+            }
+          },
+          (error) => {
+            handleFirestoreError(error, OperationType.LIST, 'curhat/' + postId + '/komentar');
+          }
+        );
+
+        commentUnsubscribes.set(postId, unsub);
+      }
+
+      function unsubscribeCommentsForPost(postId) {
+        const unsub = commentUnsubscribes.get(postId);
+        if (unsub) {
+          unsub();
+          commentUnsubscribes.delete(postId);
+        }
+      }
+
+      function updateCommentListDOM(postId) {
+        const listEl = document.getElementById('comments-list-' + postId);
+        if (!listEl) return;
+
+        listEl.innerHTML = '';
+        const list = commentsByPost.get(postId);
+
+        if (!list) {
+          const loading = document.createElement('p');
+          loading.className = 'comments-empty';
+          loading.textContent = 'Memuat komentar...';
+          listEl.appendChild(loading);
+          return;
+        }
+
+        if (list.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'comments-empty';
+          empty.textContent = 'Belum ada komentar. Kasih semangat yuk.';
+          listEl.appendChild(empty);
+          return;
+        }
+
+        list.forEach((c) => {
+          const item = document.createElement('div');
+          item.className = 'comment-item' + (c.isAdmin === true ? ' is-admin-comment' : '');
+
+          const meta = document.createElement('div');
+          meta.className = 'comment-meta';
+          meta.appendChild(createAuthorHeader(c.isAdmin === true));
+
+          const time = document.createElement('span');
+          time.className = 'post-time';
+          time.textContent = formatRelativeTime(c.waktuMs);
+          meta.appendChild(time);
+
+          const body = document.createElement('p');
+          body.className = 'comment-body';
+          body.textContent = c.isi;
+
+          item.appendChild(meta);
+          item.appendChild(body);
+          listEl.appendChild(item);
+        });
+      }
+
+      function renderFeed() {
+        const activeElement = document.activeElement;
+        const activeId = activeElement && activeElement.id ? activeElement.id : null;
+        const selStart = activeElement && typeof activeElement.selectionStart === 'number' ? activeElement.selectionStart : null;
+
+        feedList.innerHTML = '';
+
+        if (!isLoaded) {
+          const loadingEl = document.createElement('div');
+          loadingEl.className = 'feed-empty';
+          loadingEl.textContent = 'Memuat curhatan...';
+          feedList.appendChild(loadingEl);
+          return;
+        }
+
+        if (posts.length === 0) {
+          const emptyEl = document.createElement('div');
+          emptyEl.className = 'feed-empty';
+          emptyEl.textContent = 'Belum ada curhatan. Jadilah yang pertama nulis.';
+          feedList.appendChild(emptyEl);
+          return;
+        }
+
+        posts.forEach((post) => {
+          const article = document.createElement('article');
+          article.className = 'card post-card' + (post.isAdmin === true ? ' is-admin-card' : '');
+
+          const meta = document.createElement('div');
+          meta.className = 'post-meta';
+          meta.appendChild(createAuthorHeader(post.isAdmin === true));
+
+          const time = document.createElement('span');
+          time.className = 'post-time';
+          time.textContent = formatRelativeTime(post.waktuMs);
+          meta.appendChild(time);
+
+          const body = document.createElement('p');
+          body.className = 'post-body';
+          body.textContent = post.isi;
+
+          const actions = document.createElement('div');
+          actions.className = 'post-actions';
+
+          const leftActions = document.createElement('div');
+          leftActions.className = 'post-actions-left';
+
+          // Tombol Like (1 orang 1x like per curhatan)
+          const hasLiked = likedPostIds.has(post.id);
+          const likeBtn = document.createElement('button');
+          likeBtn.type = 'button';
+          likeBtn.className = 'btn-action' + (hasLiked ? ' active' : '');
+          likeBtn.textContent = '❤️ ' + post.like;
+          likeBtn.disabled = hasLiked;
+          likeBtn.setAttribute('aria-label', 'Suka, total ' + post.like);
+          likeBtn.addEventListener('click', async () => {
+            if (likedPostIds.has(post.id)) return;
+            likeBtn.disabled = true;
+            likedPostIds.add(post.id);
+            saveIdSet(LIKED_KEY, likedPostIds);
+            likeBtn.classList.add('active');
+            try {
+              await updateDoc(doc(db, 'curhat', post.id), {
+                like: increment(1)
+              });
+              const olderItem = olderPosts.find((p) => p.id === post.id);
+              if (olderItem) {
+                olderItem.like += 1;
+                likeBtn.textContent = '❤️ ' + olderItem.like;
+              }
+            } catch (error) {
+              likedPostIds.delete(post.id);
+              saveIdSet(LIKED_KEY, likedPostIds);
+              likeBtn.disabled = false;
+              likeBtn.classList.remove('active');
+              handleFirestoreError(error, OperationType.UPDATE, 'curhat/' + post.id);
+            }
+          });
+
+          // Tombol Peluk dukungan
+          const hasHugged = huggedPostIds.has(post.id);
+          const hugBtn = document.createElement('button');
+          hugBtn.type = 'button';
+          hugBtn.className = 'btn-action' + (hasHugged ? ' active' : '');
+          hugBtn.textContent = (hasHugged ? '🤗 Dipeluk ' : '🤗 Peluk ') + post.peluk;
+          hugBtn.disabled = hasHugged;
+          hugBtn.setAttribute('aria-label', 'Peluk untuk dukungan, total ' + post.peluk);
+          hugBtn.addEventListener('click', async () => {
+            if (huggedPostIds.has(post.id)) return;
+            hugBtn.disabled = true;
+            huggedPostIds.add(post.id);
+            saveIdSet(HUGGED_KEY, huggedPostIds);
+            hugBtn.classList.add('active');
+            try {
+              await updateDoc(doc(db, 'curhat', post.id), {
+                peluk: increment(1)
+              });
+              const olderItem = olderPosts.find((p) => p.id === post.id);
+              if (olderItem) {
+                olderItem.peluk += 1;
+                hugBtn.textContent = '🤗 Dipeluk ' + olderItem.peluk;
+              }
+            } catch (error) {
+              huggedPostIds.delete(post.id);
+              saveIdSet(HUGGED_KEY, huggedPostIds);
+              hugBtn.disabled = false;
+              hugBtn.classList.remove('active');
+              handleFirestoreError(error, OperationType.UPDATE, 'curhat/' + post.id);
+            }
+          });
+
+          // Tombol Komentar + jumlah komentar
+          const commentBtn = document.createElement('button');
+          commentBtn.type = 'button';
+          commentBtn.className = 'btn-action' + (openCommentIds.has(post.id) ? ' active' : '');
+          commentBtn.textContent = '💬 Komentar ' + post.komentarCount;
+          commentBtn.addEventListener('click', () => {
+            if (openCommentIds.has(post.id)) {
+              openCommentIds.delete(post.id);
+              if (!adminOpenComments.has(post.id)) {
+                unsubscribeCommentsForPost(post.id);
+              }
+            } else {
+              openCommentIds.add(post.id);
+              subscribeCommentsForPost(post.id);
+            }
+            renderFeed();
+          });
+
+          leftActions.appendChild(likeBtn);
+          leftActions.appendChild(hugBtn);
+          leftActions.appendChild(commentBtn);
+
+          // Tombol Laporkan
+          const reportBtn = document.createElement('button');
+          reportBtn.type = 'button';
+          reportBtn.className = 'btn-report';
+          reportBtn.textContent = '🚩 Laporkan';
+          reportBtn.addEventListener('click', async () => {
+            if (reportBtn.disabled) return;
+            reportBtn.disabled = true;
+            try {
+              await updateDoc(doc(db, 'curhat', post.id), {
+                laporCount: increment(1)
+              });
+              const olderItem = olderPosts.find((p) => p.id === post.id);
+              if (olderItem) {
+                olderItem.laporCount += 1;
+              }
+              openAlertModal('Makasih, laporan lu udah masuk ke admin');
+            } catch (error) {
+              openAlertModal('Gagal mengirim laporan. Coba lagi ya.');
+              handleFirestoreError(error, OperationType.UPDATE, 'curhat/' + post.id);
+            } finally {
+              reportBtn.disabled = false;
+            }
+          });
+
+          actions.appendChild(leftActions);
+          actions.appendChild(reportBtn);
+
+          article.appendChild(meta);
+          article.appendChild(body);
+          article.appendChild(actions);
+
+          // Bagian komentar jika terbuka
+          if (openCommentIds.has(post.id)) {
+            const commentsSec = document.createElement('div');
+            commentsSec.className = 'comments-section';
+
+            const listEl = document.createElement('div');
+            listEl.className = 'comments-list';
+            listEl.id = 'comments-list-' + post.id;
+            commentsSec.appendChild(listEl);
+
+            const cForm = document.createElement('form');
+            cForm.className = 'comment-form';
+            cForm.noValidate = true;
+
+            const isCommentAsAdminChecked = isAdmin
+              ? commentAsAdminState.get(post.id) !== false
+              : false;
+
+            const cInput = document.createElement('input');
+            cInput.type = 'text';
+            cInput.className = 'comment-input';
+            cInput.id = 'comment-input-' + post.id;
+            cInput.maxLength = 1000;
+            cInput.placeholder = isCommentAsAdminChecked
+              ? 'Balas sebagai ADMIN 👑...'
+              : 'Tulis komentar positif...';
+            cInput.value = commentDrafts.get(post.id) || '';
+            cInput.addEventListener('input', () => {
+              commentDrafts.set(post.id, cInput.value);
+              if (commentFeedback.has(post.id)) {
+                commentFeedback.delete(post.id);
+                feedbackEl.textContent = '';
+                feedbackEl.style.display = 'none';
+              }
+            });
+
+            const cSendBtn = document.createElement('button');
+            cSendBtn.type = 'submit';
+            cSendBtn.className = 'btn-comment-send';
+            cSendBtn.textContent = 'Kirim';
+
+            cForm.appendChild(cInput);
+            cForm.appendChild(cSendBtn);
+
+            let cAdminCheckbox = null;
+            let cAdminRow = null;
+            if (isAdmin === true) {
+              cAdminRow = document.createElement('label');
+              cAdminRow.className = 'admin-toggle-row visible is-comment-toggle';
+
+              cAdminCheckbox = document.createElement('input');
+              cAdminCheckbox.type = 'checkbox';
+              cAdminCheckbox.checked = isCommentAsAdminChecked;
+              cAdminCheckbox.addEventListener('change', () => {
+                commentAsAdminState.set(post.id, cAdminCheckbox.checked);
+                cInput.placeholder = cAdminCheckbox.checked
+                  ? 'Balas sebagai ADMIN 👑...'
+                  : 'Tulis komentar positif...';
+              });
+
+              const cAdminLabel = document.createElement('span');
+              cAdminLabel.textContent = 'Komen sebagai ADMIN 👑';
+
+              cAdminRow.appendChild(cAdminCheckbox);
+              cAdminRow.appendChild(cAdminLabel);
+            }
+
+            const feedbackEl = document.createElement('p');
+            feedbackEl.className = 'comment-feedback';
+            const fbText = commentFeedback.get(post.id) || '';
+            feedbackEl.textContent = fbText;
+            feedbackEl.style.display = fbText ? 'block' : 'none';
+
+            const hintEl = document.createElement('p');
+            hintEl.className = 'comment-hint';
+            hintEl.textContent =
+              'Komentar harus positif & menyemangati. Komentar negatif otomatis tidak tampil.';
+
+            cForm.addEventListener('submit', async (e) => {
+              e.preventDefault();
+              const rawVal = cInput.value.trim();
+              if (!rawVal) {
+                commentFeedback.set(post.id, 'Tulis komentar dulu ya.');
+                feedbackEl.textContent = 'Tulis komentar dulu ya.';
+                feedbackEl.style.display = 'block';
+                cInput.focus();
+                return;
+              }
+
+              // Filter komentar wajib berlaku untuk semua termasuk admin
+              if (isNegativeComment(rawVal)) {
+                commentFeedback.set(post.id, 'Yuk komen yang menyemangati aja ya');
+                feedbackEl.textContent = 'Yuk komen yang menyemangati aja ya';
+                feedbackEl.style.display = 'block';
+                return;
+              }
+
+              const commentAsAdmin =
+                isAdmin === true && (!cAdminCheckbox || cAdminCheckbox.checked === true);
+
+              cSendBtn.disabled = true;
+              try {
+                const batch = writeBatch(db);
+                const newCommentRef = doc(collection(db, 'curhat', post.id, 'komentar'));
+                batch.set(newCommentRef, {
+                  isi: rawVal.slice(0, 1000),
+                  waktu: serverTimestamp(),
+                  isAdmin: commentAsAdmin
+                });
+                batch.update(doc(db, 'curhat', post.id), {
+                  komentarCount: increment(1)
+                });
+                await batch.commit();
+
+                const olderItem = olderPosts.find((p) => p.id === post.id);
+                if (olderItem) {
+                  olderItem.komentarCount += 1;
+                  commentBtn.textContent = '💬 Komentar ' + olderItem.komentarCount;
+                }
+
+                commentDrafts.delete(post.id);
+                commentFeedback.delete(post.id);
+                cInput.value = '';
+                feedbackEl.style.display = 'none';
+              } catch (error) {
+                commentFeedback.set(post.id, 'Gagal mengirim komentar. Coba lagi.');
+                feedbackEl.textContent = 'Gagal mengirim komentar. Coba lagi.';
+                feedbackEl.style.display = 'block';
+                handleFirestoreError(error, OperationType.CREATE, 'curhat/' + post.id + '/komentar');
+              } finally {
+                cSendBtn.disabled = false;
+              }
+            });
+
+            if (cAdminRow) {
+              commentsSec.appendChild(cAdminRow);
+            }
+            commentsSec.appendChild(cForm);
+            commentsSec.appendChild(feedbackEl);
+            commentsSec.appendChild(hintEl);
+            article.appendChild(commentsSec);
+
+            setTimeout(() => updateCommentListDOM(post.id), 0);
+          }
+
+          feedList.appendChild(article);
+        });
+
+        updateLoadMoreUI();
+
+        if (activeId) {
+          const restored = document.getElementById(activeId);
+          if (restored) {
+            restored.focus();
+            if (selStart !== null && typeof restored.setSelectionRange === 'function') {
+              restored.setSelectionRange(selStart, selStart);
+            }
+          }
+        }
+      }
+
+      async function deletePostWithComments(postId) {
+        const commentsSnap = await getDocs(
+          query(collection(db, 'curhat', postId, 'komentar'), limit(100))
+        );
+        const batch = writeBatch(db);
+        commentsSnap.docs.forEach((cDoc) => {
+          batch.delete(cDoc.ref);
+        });
+        batch.delete(doc(db, 'curhat', postId));
+        await batch.commit();
+
+        const beforeLen = olderPosts.length;
+        olderPosts = olderPosts.filter((p) => p.id !== postId);
+        reportedPosts = reportedPosts.filter((p) => p.id !== postId);
+        if (olderPosts.length !== beforeLen) {
+          rebuildMergedPosts();
+          renderFeed();
+        }
+        if (isAdmin) {
+          updateOpenAdminBtnLabel();
+          renderAdmin();
+        }
+      }
+
+      async function dismissReport(postId) {
+        await updateDoc(doc(db, 'curhat', postId), {
+          laporCount: 0
+        });
+        const olderItem = olderPosts.find((p) => p.id === postId);
+        if (olderItem) {
+          olderItem.laporCount = 0;
+        }
+        reportedPosts = reportedPosts.filter((p) => p.id !== postId);
+        if (isAdmin) {
+          updateOpenAdminBtnLabel();
+          renderAdmin();
+        }
+      }
+
+      async function deleteSingleComment(postId, commentId) {
+        const batch = writeBatch(db);
+        batch.delete(doc(db, 'curhat', postId, 'komentar', commentId));
+        batch.update(doc(db, 'curhat', postId), {
+          komentarCount: increment(-1)
+        });
+        await batch.commit();
+
+        const olderItem = olderPosts.find((p) => p.id === postId);
+        if (olderItem && olderItem.komentarCount > 0) {
+          olderItem.komentarCount -= 1;
+          renderFeed();
+          if (isAdmin) {
+            renderAdmin();
+          }
+        }
+      }
+
+      function updateOpenAdminBtnLabel() {
+        const reportCount = reportedPosts.length;
+        openAdminPanelBtn.textContent =
+          reportCount > 0 ? 'Buka Panel (🚩 ' + reportCount + ')' : 'Buka Panel';
+      }
+
+      function renderAdminReports() {
+        adminReportsSection.innerHTML = '';
+        const reportCount = reportedPosts.length;
+
+        if (reportCount > 0) {
+          adminReportBadge.textContent = '🚩 ' + reportCount + ' Laporan';
+          adminReportBadge.classList.add('visible');
+        } else {
+          adminReportBadge.textContent = '';
+          adminReportBadge.classList.remove('visible');
+        }
+
+        if (reportCount === 0) {
+          const emptyReports = document.createElement('p');
+          emptyReports.className = 'admin-reports-empty';
+          emptyReports.textContent = 'Belum ada laporan masuk.';
+          adminReportsSection.appendChild(emptyReports);
+          return;
+        }
+
+        const box = document.createElement('div');
+        box.className = 'admin-reports-box';
+
+        const heading = document.createElement('p');
+        heading.className = 'admin-reports-heading';
+        heading.textContent = '🚩 Notifikasi Laporan (' + reportCount + ')';
+        box.appendChild(heading);
+
+        reportedPosts.forEach((post) => {
+          const card = document.createElement('div');
+          card.className = 'admin-report-card';
+
+          const meta = document.createElement('div');
+          meta.className = 'admin-report-meta';
+
+          const countBadge = document.createElement('span');
+          countBadge.className = 'admin-report-count';
+          countBadge.textContent = '🚩 ' + post.laporCount + 'x dilaporkan';
+
+          const timeEl = document.createElement('span');
+          timeEl.className = 'post-time';
+          timeEl.textContent = formatRelativeTime(post.waktuMs);
+
+          meta.appendChild(countBadge);
+          meta.appendChild(timeEl);
+
+          const textEl = document.createElement('p');
+          textEl.className = 'admin-item-text';
+          textEl.textContent = post.isi;
+
+          const actions = document.createElement('div');
+          actions.className = 'admin-report-actions';
+
+          const dismissBtn = document.createElement('button');
+          dismissBtn.type = 'button';
+          dismissBtn.className = 'btn-secondary';
+          dismissBtn.textContent = 'Abaikan';
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn-delete';
+          delBtn.textContent = 'Hapus';
+
+          dismissBtn.addEventListener('click', async () => {
+            dismissBtn.disabled = true;
+            delBtn.disabled = true;
+            try {
+              await dismissReport(post.id);
+            } catch (error) {
+              dismissBtn.disabled = false;
+              delBtn.disabled = false;
+              handleFirestoreError(error, OperationType.UPDATE, 'curhat/' + post.id);
+            }
+          });
+
+          delBtn.addEventListener('click', async () => {
+            dismissBtn.disabled = true;
+            delBtn.disabled = true;
+            try {
+              unsubscribeCommentsForPost(post.id);
+              openCommentIds.delete(post.id);
+              adminOpenComments.delete(post.id);
+              await deletePostWithComments(post.id);
+            } catch (error) {
+              dismissBtn.disabled = false;
+              delBtn.disabled = false;
+              handleFirestoreError(error, OperationType.DELETE, 'curhat/' + post.id);
+            }
+          });
+
+          actions.appendChild(dismissBtn);
+          actions.appendChild(delBtn);
+
+          card.appendChild(meta);
+          card.appendChild(textEl);
+          card.appendChild(actions);
+          box.appendChild(card);
+        });
+
+        adminReportsSection.appendChild(box);
+      }
+
+      function renderAdmin() {
+        renderAdminReports();
+        adminList.innerHTML = '';
+
+        if (posts.length === 0) {
+          const emptyAdmin = document.createElement('p');
+          emptyAdmin.className = 'modal-text';
+          emptyAdmin.style.marginBottom = '0';
+          emptyAdmin.textContent = 'Belum ada postingan.';
+          adminList.appendChild(emptyAdmin);
+          return;
+        }
+
+        posts.forEach((post) => {
+          const row = document.createElement('div');
+          row.className = 'admin-item';
+
+          const top = document.createElement('div');
+          top.className = 'admin-item-top';
+
+          const textEl = document.createElement('p');
+          textEl.className = 'admin-item-text';
+          textEl.textContent = post.isi;
+
+          const btnsWrap = document.createElement('div');
+          btnsWrap.className = 'admin-item-actions';
+
+          const toggleCommentsBtn = document.createElement('button');
+          toggleCommentsBtn.type = 'button';
+          toggleCommentsBtn.className = 'btn-secondary';
+          toggleCommentsBtn.textContent = adminOpenComments.has(post.id)
+            ? 'Tutup Komentar'
+            : 'Komentar (' + post.komentarCount + ')';
+          toggleCommentsBtn.addEventListener('click', () => {
+            if (adminOpenComments.has(post.id)) {
+              adminOpenComments.delete(post.id);
+              if (!openCommentIds.has(post.id)) {
+                unsubscribeCommentsForPost(post.id);
+              }
+            } else {
+              adminOpenComments.add(post.id);
+              subscribeCommentsForPost(post.id);
+            }
+            renderAdmin();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn-delete';
+          delBtn.textContent = 'Hapus';
+          delBtn.addEventListener('click', async () => {
+            delBtn.disabled = true;
+            try {
+              unsubscribeCommentsForPost(post.id);
+              openCommentIds.delete(post.id);
+              adminOpenComments.delete(post.id);
+              await deletePostWithComments(post.id);
+            } catch (error) {
+              delBtn.disabled = false;
+              handleFirestoreError(error, OperationType.DELETE, 'curhat/' + post.id);
+            }
+          });
+
+          btnsWrap.appendChild(toggleCommentsBtn);
+          btnsWrap.appendChild(delBtn);
+
+          top.appendChild(textEl);
+          top.appendChild(btnsWrap);
+          row.appendChild(top);
+
+          if (adminOpenComments.has(post.id)) {
+            const cBox = document.createElement('div');
+            cBox.className = 'admin-comments-box';
+            const cList = commentsByPost.get(post.id);
+
+            if (!cList) {
+              const loadingC = document.createElement('p');
+              loadingC.className = 'comments-empty';
+              loadingC.textContent = 'Memuat komentar...';
+              cBox.appendChild(loadingC);
+            } else if (cList.length === 0) {
+              const emptyC = document.createElement('p');
+              emptyC.className = 'comments-empty';
+              emptyC.textContent = 'Tidak ada komentar.';
+              cBox.appendChild(emptyC);
+            } else {
+              cList.forEach((c) => {
+                const cRow = document.createElement('div');
+                cRow.className = 'admin-comment-row';
+
+                const cText = document.createElement('p');
+                cText.className = 'admin-comment-text';
+                cText.textContent = c.isi;
+
+                const cDelBtn = document.createElement('button');
+                cDelBtn.type = 'button';
+                cDelBtn.className = 'btn-delete';
+                cDelBtn.textContent = 'Hapus';
+                cDelBtn.addEventListener('click', async () => {
+                  cDelBtn.disabled = true;
+                  try {
+                    await deleteSingleComment(post.id, c.id);
+                  } catch (error) {
+                    cDelBtn.disabled = false;
+                    handleFirestoreError(
+                      error,
+                      OperationType.DELETE,
+                      'curhat/' + post.id + '/komentar/' + c.id
+                    );
+                  }
+                });
+
+                cRow.appendChild(cText);
+                cRow.appendChild(cDelBtn);
+                cBox.appendChild(cRow);
+              });
+            }
+            row.appendChild(cBox);
+          }
+
+          adminList.appendChild(row);
+        });
+
+        if (isLoaded && hasMorePosts) {
+          const adminMoreBtn = document.createElement('button');
+          adminMoreBtn.type = 'button';
+          adminMoreBtn.className = 'btn-secondary full-width';
+          adminMoreBtn.disabled = isLoadingMore;
+          adminMoreBtn.textContent = isLoadingMore ? 'Memuat...' : 'Muat lebih banyak';
+          adminMoreBtn.addEventListener('click', loadMorePosts);
+          adminList.appendChild(adminMoreBtn);
+        }
+      }
+
+      function subscribeReportedPosts() {
+        if (reportedUnsubscribe) return;
+        const rq = query(
+          collection(db, 'curhat'),
+          where('laporCount', '>', 0),
+          orderBy('laporCount', 'desc'),
+          limit(100)
+        );
+
+        reportedUnsubscribe = onSnapshot(
+          rq,
+          (snapshot) => {
+            reportedPosts = snapshot.docs
+              .map(mapCurhatDoc)
+              .sort((a, b) => b.laporCount - a.laporCount || b.waktuMs - a.waktuMs);
+            if (isAdmin) {
+              updateOpenAdminBtnLabel();
+              renderAdmin();
+            }
+          },
+          (error) => {
+            handleFirestoreError(error, OperationType.LIST, 'curhat');
+          }
+        );
+      }
+
+      function unsubscribeReportedPosts() {
+        if (reportedUnsubscribe) {
+          reportedUnsubscribe();
+          reportedUnsubscribe = null;
+        }
+        reportedPosts = [];
+      }
+
+      function setAdminPanelVisible(show) {
+        isAdminPanelVisible = isAdmin && show === true;
+        if (isAdminPanelVisible) {
+          adminPanel.classList.add('visible');
+          openAdminPanelBtn.style.display = 'none';
+          renderAdmin();
+        } else {
+          adminPanel.classList.remove('visible');
+          openAdminPanelBtn.style.display = isAdmin ? 'inline-block' : 'none';
+          updateOpenAdminBtnLabel();
+        }
+      }
+
+      function setAdminMode(active) {
+        isAdmin = active === true;
+        if (isAdmin) {
+          adminToggleRow.classList.add('visible');
+          subscribeReportedPosts();
+          setAdminPanelVisible(true);
+        } else {
+          unsubscribeReportedPosts();
+          postAsAdminToggle.checked = false;
+          adminToggleRow.classList.remove('visible');
+          commentAsAdminState.clear();
+          setAdminPanelVisible(false);
+          adminOpenComments.forEach((postId) => {
+            if (!openCommentIds.has(postId)) {
+              unsubscribeCommentsForPost(postId);
+            }
+          });
+          adminOpenComments.clear();
+        }
+        renderFeed();
+      }
+
+      function openAlertModal(message) {
+        alertModalMessage.textContent =
+          message || 'Makasih, laporan lu udah masuk ke admin';
+        alertModal.classList.add('open');
+        alertCloseBtn.focus();
+      }
+
+      function closeAlertModal() {
+        alertModal.classList.remove('open');
+      }
+
+      function openAdminAuthModal() {
+        adminPasswordInput.value = '';
+        adminAuthError.classList.remove('visible');
+        adminAuthModal.classList.add('open');
+        adminPasswordInput.focus();
+      }
+
+      function closeAdminAuthModal() {
+        adminAuthModal.classList.remove('open');
+      }
+
+      function mapCurhatDoc(docSnap) {
+        const data = docSnap.data({ serverTimestamps: 'estimate' });
+        return {
+          id: docSnap.id,
+          isi: data.isi || '',
+          waktuMs: toMillis(data.waktu),
+          like: typeof data.like === 'number' ? data.like : 0,
+          laporCount: typeof data.laporCount === 'number' ? data.laporCount : 0,
+          peluk: typeof data.peluk === 'number' ? data.peluk : 0,
+          komentarCount: typeof data.komentarCount === 'number' ? data.komentarCount : 0,
+          isAdmin: data.isAdmin === true
+        };
+      }
+
+      function rebuildMergedPosts() {
+        const seen = new Set();
+        const merged = [];
+        for (const p of latestPosts) {
+          if (!seen.has(p.id)) {
+            seen.add(p.id);
+            merged.push(p);
+          }
+        }
+        for (const p of olderPosts) {
+          if (!seen.has(p.id)) {
+            seen.add(p.id);
+            merged.push(p);
+          }
+        }
+        posts = merged;
+      }
+
+      function updateLoadMoreUI() {
+        if (isLoaded && hasMorePosts) {
+          loadMoreBtn.classList.add('visible');
+          loadMoreBtn.disabled = isLoadingMore;
+          loadMoreBtn.textContent = isLoadingMore ? 'Memuat...' : 'Muat lebih banyak';
+        } else {
+          loadMoreBtn.classList.remove('visible');
+        }
+      }
+
+      async function loadMorePosts() {
+        if (isLoadingMore || !hasMorePosts || !lastCursorDoc) return;
+        isLoadingMore = true;
+        updateLoadMoreUI();
+        if (isAdmin) renderAdmin();
+
+        try {
+          const nextQuery = query(
+            collection(db, 'curhat'),
+            orderBy('waktu', 'desc'),
+            startAfter(lastCursorDoc),
+            limit(PAGE_SIZE)
+          );
+          const snap = await getDocs(nextQuery);
+          const fetched = snap.docs.map(mapCurhatDoc);
+
+          if (snap.docs.length > 0) {
+            lastCursorDoc = snap.docs[snap.docs.length - 1];
+            const existingIds = new Set(olderPosts.map((p) => p.id));
+            for (const item of fetched) {
+              if (!existingIds.has(item.id)) {
+                olderPosts.push(item);
+                existingIds.add(item.id);
+              }
+            }
+          }
+
+          hasMorePosts = snap.docs.length === PAGE_SIZE;
+          rebuildMergedPosts();
+          renderFeed();
+          if (isAdmin) renderAdmin();
+        } catch (error) {
+          handleFirestoreError(error, OperationType.LIST, 'curhat');
+        } finally {
+          isLoadingMore = false;
+          updateLoadMoreUI();
+          if (isAdmin) renderAdmin();
+        }
+      }
+
+      loadMoreBtn.addEventListener('click', loadMorePosts);
+
+      const curhatQuery = query(
+        collection(db, 'curhat'),
+        orderBy('waktu', 'desc'),
+        limit(PAGE_SIZE)
+      );
+
+      onSnapshot(
+        curhatQuery,
+        (snapshot) => {
+          const prevLatest = latestPosts;
+          const nextLatest = snapshot.docs.map(mapCurhatDoc);
+          const nextIds = new Set(nextLatest.map((p) => p.id));
+
+          // Jika sudah pernah muat halaman lama dan ada curhatan baru mendorong item lama keluar dari 100 teratas
+          if (olderPosts.length > 0 && nextLatest.length > 0) {
+            const oldestInLatestMs = nextLatest[nextLatest.length - 1].waktuMs;
+            const pushedOut = prevLatest.filter(
+              (p) => !nextIds.has(p.id) && p.waktuMs < oldestInLatestMs
+            );
+            if (pushedOut.length > 0) {
+              const olderIds = new Set(olderPosts.map((p) => p.id));
+              const toPrepend = pushedOut.filter((p) => !olderIds.has(p.id));
+              if (toPrepend.length > 0) {
+                olderPosts = [...toPrepend, ...olderPosts];
+              }
+            }
+          }
+
+          latestPosts = nextLatest;
+
+          if (olderPosts.length === 0) {
+            lastCursorDoc =
+              snapshot.docs.length > 0 ? snapshot.docs[snapshot.docs.length - 1] : null;
+            hasMorePosts = snapshot.docs.length === PAGE_SIZE;
+          }
+
+          rebuildMergedPosts();
+          isLoaded = true;
+          renderFeed();
+          updateLoadMoreUI();
+          if (isAdmin) {
+            renderAdmin();
+          }
+        },
+        (error) => {
+          handleFirestoreError(error, OperationType.LIST, 'curhat');
+        }
+      );
+
+      (async () => {
+        try {
+          await migrateLegacyPostsIfNeeded();
+          await seedInitialPostsIfNeeded();
+        } catch (e) {
+          // Error sudah dicatat oleh handleFirestoreError
+        }
+      })();
+
+      // Update waktu relatif tiap 30 detik
+      setInterval(() => {
+        if (isLoaded) {
+          renderFeed();
+        }
+      }, 30000);
+
+      curhatInput.addEventListener('input', () => {
+        if (composerError.classList.contains('visible')) {
+          composerError.classList.remove('visible');
+        }
+      });
+
+      curhatForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const text = curhatInput.value.trim();
+        if (!text) {
+          composerError.textContent = 'Tulis curhatan lu dulu sebelum kirim.';
+          composerError.classList.add('visible');
+          curhatInput.focus();
+          return;
+        }
+
+        const postAsAdmin = isAdmin === true && postAsAdminToggle.checked === true;
+
+        submitBtn.disabled = true;
+        try {
+          await addDoc(collection(db, 'curhat'), {
+            isi: text.slice(0, 2000),
+            waktu: serverTimestamp(),
+            like: 0,
+            laporCount: 0,
+            peluk: 0,
+            komentarCount: 0,
+            isAdmin: postAsAdmin
+          });
+          curhatInput.value = '';
+          composerError.classList.remove('visible');
+        } catch (error) {
+          composerError.textContent = 'Gagal mengirim curhatan. Coba lagi.';
+          composerError.classList.add('visible');
+          handleFirestoreError(error, OperationType.CREATE, 'curhat');
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      // Klik logo 5x untuk membuka panel admin
+      brandLogo.addEventListener('click', () => {
+        logoClickCount += 1;
+        clearTimeout(logoClickTimer);
+
+        if (logoClickCount >= 5) {
+          logoClickCount = 0;
+          if (isAdmin) {
+            setAdminPanelVisible(!isAdminPanelVisible);
+          } else {
+            openAdminAuthModal();
+          }
+          return;
+        }
+
+        logoClickTimer = setTimeout(() => {
+          logoClickCount = 0;
+        }, 2500);
+      });
+
+      adminAuthForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (adminPasswordInput.value === ADMIN_PASS) {
+          closeAdminAuthModal();
+          setAdminMode(true);
+        } else {
+          adminAuthError.classList.add('visible');
+          adminPasswordInput.select();
+        }
+      });
+
+      adminAuthCancel.addEventListener('click', closeAdminAuthModal);
+      hideAdminBtn.addEventListener('click', () => {
+        setAdminPanelVisible(false);
+      });
+      openAdminPanelBtn.addEventListener('click', () => {
+        if (isAdmin) {
+          setAdminPanelVisible(true);
+        }
+      });
+      logoutAdminBtn.addEventListener('click', () => {
+        setAdminMode(false);
+      });
+
+      alertCloseBtn.addEventListener('click', closeAlertModal);
+
+      alertModal.addEventListener('click', (e) => {
+        if (e.target === alertModal) closeAlertModal();
+      });
+
+      adminAuthModal.addEventListener('click', (e) => {
+        if (e.target === adminAuthModal) closeAdminAuthModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAlertModal();
+          closeAdminAuthModal();
+        }
+      });
+    </script>
+  </body>
+</html>
