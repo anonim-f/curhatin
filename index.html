@@ -367,7 +367,14 @@
         cursor: default;
       }
 
-      .btn-report {
+      .post-actions-right {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .btn-report,
+      .btn-story {
         display: inline-flex;
         align-items: center;
         gap: 4px;
@@ -384,7 +391,8 @@
         transition: color 0.15s ease, background-color 0.15s ease;
       }
 
-      .btn-report:hover {
+      .btn-report:hover,
+      .btn-story:hover {
         color: #18181b;
         background-color: #f4f4f5;
       }
@@ -846,6 +854,89 @@
       .btn-modal-primary:hover {
         background-color: #e84e10;
       }
+
+      /* Share Story Modal */
+      .share-modal-box {
+        max-width: 380px;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .share-preview-wrap {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 14px;
+      }
+
+      .share-canvas {
+        display: block;
+        width: 100%;
+        max-width: 220px;
+        aspect-ratio: 9 / 16;
+        height: auto;
+        border-radius: 12px;
+        border: 1px solid #e7e5e4;
+      }
+
+      .share-theme-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .share-theme-btn {
+        min-height: 34px;
+        padding: 6px 12px;
+        background-color: #fafaf9;
+        border: 1px solid #e7e5e4;
+        border-radius: 8px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        color: #18181b;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .share-theme-btn:hover {
+        background-color: #f4f4f5;
+      }
+
+      .share-theme-btn.active {
+        background-color: #fff7ed;
+        border-color: #ff5c1a;
+        color: #c2410c;
+      }
+
+      .share-modal-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .btn-share-native {
+        display: none;
+      }
+
+      .btn-share-native.visible {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sr-only {
+        position: fixed;
+        left: -9999px;
+        top: 0;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+      }
     </style>
   </head>
   <body>
@@ -968,6 +1059,56 @@
       </div>
     </div>
 
+    <!-- Share Story Card Modal -->
+    <div
+      class="modal-backdrop"
+      id="shareModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="shareModalTitle"
+    >
+      <div class="modal-box share-modal-box">
+        <h2 class="modal-title" id="shareModalTitle">Kartu Story (9:16)</h2>
+        <div class="share-preview-wrap">
+          <canvas
+            id="storyCanvas"
+            class="share-canvas"
+            width="1080"
+            height="1920"
+          ></canvas>
+        </div>
+        <div class="share-theme-row" role="group" aria-label="Pilih tema kartu">
+          <button type="button" class="share-theme-btn active" data-theme="light">
+            Terang
+          </button>
+          <button type="button" class="share-theme-btn" data-theme="dark">
+            Gelap
+          </button>
+          <button type="button" class="share-theme-btn" data-theme="orange">
+            Oranye
+          </button>
+        </div>
+        <div class="share-modal-actions">
+          <button type="button" class="btn-secondary" id="shareCloseBtn">
+            Tutup
+          </button>
+          <button type="button" class="btn-secondary" id="shareCopyBtn">
+            Salin Teks
+          </button>
+          <button
+            type="button"
+            class="btn-secondary btn-share-native"
+            id="shareNativeBtn"
+          >
+            Bagikan
+          </button>
+          <button type="button" class="btn-modal-primary" id="shareDownloadBtn">
+            Download Gambar
+          </button>
+        </div>
+      </div>
+    </div>
+
     <script type="module">
       // ISI CONFIG FIREBASE LU DI SINI
       const firebaseConfig = {
@@ -1082,6 +1223,19 @@
       const adminAuthCancel = document.getElementById('adminAuthCancel');
 
       const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+      const shareModal = document.getElementById('shareModal');
+      const storyCanvas = document.getElementById('storyCanvas');
+      const shareThemeBtns = Array.from(document.querySelectorAll('.share-theme-btn'));
+      const shareCloseBtn = document.getElementById('shareCloseBtn');
+      const shareCopyBtn = document.getElementById('shareCopyBtn');
+      const shareNativeBtn = document.getElementById('shareNativeBtn');
+      const shareDownloadBtn = document.getElementById('shareDownloadBtn');
+
+      let activeSharePost = null;
+      let activeShareTheme = 'light';
+      let shareCopyTimer = null;
+      let shareDownloadTimer = null;
 
       const PAGE_SIZE = 100;
       let latestPosts = [];
@@ -1633,6 +1787,19 @@
           leftActions.appendChild(hugBtn);
           leftActions.appendChild(commentBtn);
 
+          const rightActions = document.createElement('div');
+          rightActions.className = 'post-actions-right';
+
+          // Tombol Kartu Story
+          const storyBtn = document.createElement('button');
+          storyBtn.type = 'button';
+          storyBtn.className = 'btn-story';
+          storyBtn.textContent = '📤 Story';
+          storyBtn.setAttribute('aria-label', 'Buat kartu Story IG atau TikTok');
+          storyBtn.addEventListener('click', () => {
+            openShareModal(post);
+          });
+
           // Tombol Laporkan
           const reportBtn = document.createElement('button');
           reportBtn.type = 'button';
@@ -1658,8 +1825,11 @@
             }
           });
 
+          rightActions.appendChild(storyBtn);
+          rightActions.appendChild(reportBtn);
+
           actions.appendChild(leftActions);
-          actions.appendChild(reportBtn);
+          actions.appendChild(rightActions);
 
           article.appendChild(meta);
           article.appendChild(body);
@@ -2216,6 +2386,370 @@
         adminAuthModal.classList.remove('open');
       }
 
+      function drawRoundedRectPath(ctx, x, y, width, height, radius) {
+        const r = Math.min(radius, width / 2, height / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + width, y, x + width, y + height, r);
+        ctx.arcTo(x + width, y + height, x, y + height, r);
+        ctx.arcTo(x, y + height, x, y, r);
+        ctx.arcTo(x, y, x + width, y, r);
+        ctx.closePath();
+      }
+
+      function wrapStoryText(ctx, text, maxWidth) {
+        const paragraphs = String(text || '').split(/\r?\n/);
+        const lines = [];
+
+        for (let pIdx = 0; pIdx < paragraphs.length; pIdx++) {
+          const para = paragraphs[pIdx].trimEnd();
+          if (!para) {
+            lines.push('');
+            continue;
+          }
+
+          const words = para.split(/\s+/);
+          let currentLine = '';
+
+          for (const word of words) {
+            const candidate = currentLine ? currentLine + ' ' + word : word;
+            if (ctx.measureText(candidate).width <= maxWidth) {
+              currentLine = candidate;
+            } else {
+              if (currentLine) {
+                lines.push(currentLine);
+                currentLine = '';
+              }
+              // Pecah kata super panjang yang melebihi lebar kartu
+              if (ctx.measureText(word).width > maxWidth) {
+                let chunk = '';
+                for (const ch of Array.from(word)) {
+                  const nextChunk = chunk + ch;
+                  if (ctx.measureText(nextChunk).width > maxWidth && chunk) {
+                    lines.push(chunk);
+                    chunk = ch;
+                  } else {
+                    chunk = nextChunk;
+                  }
+                }
+                currentLine = chunk;
+              } else {
+                currentLine = word;
+              }
+            }
+          }
+
+          if (currentLine) {
+            lines.push(currentLine);
+          }
+        }
+
+        return lines;
+      }
+
+      function drawStoryCard(post, themeName) {
+        if (!post || !storyCanvas) return;
+        const ctx = storyCanvas.getContext('2d');
+        if (!ctx) return;
+
+        const W = 1080;
+        const H = 1920;
+        const fontFamily =
+          'Arial, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+
+        const themes = {
+          light: {
+            bg: '#fafaf9',
+            headerBrand: '#18181b',
+            headerAccent: '#ff5c1a',
+            headerTag: '#71717a',
+            cardBg: '#ffffff',
+            cardBorder: '#e7e5e4',
+            cardShadow: 'rgba(24, 24, 27, 0.08)',
+            authorText: '#52525b',
+            adminBadgeBg: '#ffedd5',
+            adminBadgeText: '#c2410c',
+            timeText: '#71717a',
+            quoteMark: '#ff5c1a',
+            bodyText: '#18181b',
+            divider: '#f0efed',
+            statsText: '#3f3f46',
+            footerSub: '#71717a',
+            footerPillBg: '#fff7ed',
+            footerPillBorder: '#fed7aa',
+            footerPillText: '#c2410c'
+          },
+          dark: {
+            bg: '#18181b',
+            headerBrand: '#fafaf9',
+            headerAccent: '#ff5c1a',
+            headerTag: '#a1a1aa',
+            cardBg: '#27272a',
+            cardBorder: '#3f3f46',
+            cardShadow: 'rgba(0, 0, 0, 0.35)',
+            authorText: '#d4d4d8',
+            adminBadgeBg: '#431407',
+            adminBadgeText: '#fb923c',
+            timeText: '#a1a1aa',
+            quoteMark: '#ff5c1a',
+            bodyText: '#fafaf9',
+            divider: '#3f3f46',
+            statsText: '#e4e4e7',
+            footerSub: '#a1a1aa',
+            footerPillBg: '#27272a',
+            footerPillBorder: '#3f3f46',
+            footerPillText: '#ff8b5c'
+          },
+          orange: {
+            bg: '#ff5c1a',
+            headerBrand: '#ffffff',
+            headerAccent: '#18181b',
+            headerTag: '#ffedd5',
+            cardBg: '#ffffff',
+            cardBorder: '#fed7aa',
+            cardShadow: 'rgba(24, 24, 27, 0.16)',
+            authorText: '#52525b',
+            adminBadgeBg: '#ffedd5',
+            adminBadgeText: '#c2410c',
+            timeText: '#71717a',
+            quoteMark: '#ff5c1a',
+            bodyText: '#18181b',
+            divider: '#f0efed',
+            statsText: '#3f3f46',
+            footerSub: '#ffedd5',
+            footerPillBg: '#18181b',
+            footerPillBorder: '#18181b',
+            footerPillText: '#ffffff'
+          }
+        };
+
+        const t = themes[themeName] || themes.light;
+
+        // Latar belakang 9:16
+        ctx.fillStyle = t.bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Header brand di atas kartu
+        ctx.textBaseline = 'alphabetic';
+        ctx.font = '700 54px ' + fontFamily;
+        const brandPart1 = 'curhat.';
+        const brandPart2 = 'in';
+        const brandW1 = ctx.measureText(brandPart1).width;
+        const brandW2 = ctx.measureText(brandPart2).width;
+        const brandStartX = (W - (brandW1 + brandW2)) / 2;
+
+        ctx.fillStyle = t.headerBrand;
+        ctx.fillText(brandPart1, brandStartX, 170);
+        ctx.fillStyle = t.headerAccent;
+        ctx.fillText(brandPart2, brandStartX + brandW1, 170);
+
+        ctx.font = '400 28px ' + fontFamily;
+        ctx.fillStyle = t.headerTag;
+        ctx.textAlign = 'center';
+        ctx.fillText('Ruang Curhat 100% Anonim', W / 2, 218);
+        ctx.textAlign = 'left';
+
+        // Kartu utama
+        const cardX = 76;
+        const cardY = 276;
+        const cardW = W - 152;
+        const cardH = 1320;
+        const cardRadius = 40;
+
+        ctx.save();
+        ctx.shadowColor = t.cardShadow;
+        ctx.shadowBlur = 42;
+        ctx.shadowOffsetY = 18;
+        drawRoundedRectPath(ctx, cardX, cardY, cardW, cardH, cardRadius);
+        ctx.fillStyle = t.cardBg;
+        ctx.fill();
+        ctx.restore();
+
+        drawRoundedRectPath(ctx, cardX, cardY, cardW, cardH, cardRadius);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = t.cardBorder;
+        ctx.stroke();
+
+        const innerX = cardX + 68;
+        const innerW = cardW - 136;
+
+        // Baris penulis & waktu relatif
+        const metaY = cardY + 86;
+        if (post.isAdmin === true) {
+          ctx.font = '700 26px ' + fontFamily;
+          const badgeText = 'ADMIN 👑';
+          const badgeTextW = ctx.measureText(badgeText).width;
+          const badgePadX = 24;
+          const badgeH = 52;
+          const badgeW = badgeTextW + badgePadX * 2;
+          drawRoundedRectPath(ctx, innerX, metaY - 36, badgeW, badgeH, 26);
+          ctx.fillStyle = t.adminBadgeBg;
+          ctx.fill();
+          ctx.fillStyle = t.adminBadgeText;
+          ctx.fillText(badgeText, innerX + badgePadX, metaY);
+        } else {
+          ctx.font = '700 30px ' + fontFamily;
+          ctx.fillStyle = t.authorText;
+          ctx.fillText('Anonim', innerX, metaY);
+        }
+
+        ctx.font = '400 26px ' + fontFamily;
+        ctx.fillStyle = t.timeText;
+        ctx.textAlign = 'right';
+        ctx.fillText(formatRelativeTime(post.waktuMs), cardX + cardW - 68, metaY);
+        ctx.textAlign = 'left';
+
+        // Tanda kutip dekoratif
+        ctx.font = '700 96px Georgia, serif';
+        ctx.fillStyle = t.quoteMark;
+        ctx.fillText('“', innerX - 4, cardY + 196);
+
+        // Area teks isi curhatan dengan ukuran adaptif
+        const textTop = cardY + 232;
+        const textBottom = cardY + cardH - 165;
+        const maxTextHeight = textBottom - textTop;
+        const candidateSizes = [46, 40, 34, 29, 25, 22, 19];
+
+        let chosenSize = 19;
+        let chosenLineHeight = Math.round(19 * 1.48);
+        let chosenLines = [];
+
+        for (const size of candidateSizes) {
+          const lineHeight = Math.round(size * 1.48);
+          ctx.font = '400 ' + size + 'px ' + fontFamily;
+          const lines = wrapStoryText(ctx, post.isi, innerW);
+          if (lines.length * lineHeight <= maxTextHeight) {
+            chosenSize = size;
+            chosenLineHeight = lineHeight;
+            chosenLines = lines;
+            break;
+          }
+          chosenSize = size;
+          chosenLineHeight = lineHeight;
+          chosenLines = lines;
+        }
+
+        const maxVisibleLines = Math.max(1, Math.floor(maxTextHeight / chosenLineHeight));
+        if (chosenLines.length > maxVisibleLines) {
+          chosenLines = chosenLines.slice(0, maxVisibleLines);
+          const chars = Array.from(chosenLines[chosenLines.length - 1]);
+          while (
+            chars.length > 0 &&
+            ctx.measureText(chars.join('') + '…').width > innerW
+          ) {
+            chars.pop();
+          }
+          chosenLines[chosenLines.length - 1] = chars.join('').trimEnd() + '…';
+        }
+
+        const totalTextHeight = chosenLines.length * chosenLineHeight;
+        let startY = textTop;
+        if (totalTextHeight < maxTextHeight * 0.7) {
+          startY = textTop + (maxTextHeight - totalTextHeight) / 2 - 12;
+        }
+
+        ctx.font = '400 ' + chosenSize + 'px ' + fontFamily;
+        ctx.fillStyle = t.bodyText;
+        ctx.textBaseline = 'top';
+        for (let i = 0; i < chosenLines.length; i++) {
+          ctx.fillText(chosenLines[i], innerX, startY + i * chosenLineHeight);
+        }
+
+        // Garis pemisah & statistik interaksi
+        const dividerY = cardY + cardH - 126;
+        ctx.strokeStyle = t.divider;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(innerX, dividerY);
+        ctx.lineTo(cardX + cardW - 68, dividerY);
+        ctx.stroke();
+
+        ctx.textBaseline = 'alphabetic';
+        ctx.font = '700 30px ' + fontFamily;
+        ctx.fillStyle = t.statsText;
+        const statsLine =
+          '❤️ ' +
+          post.like +
+          '     🤗 ' +
+          post.peluk +
+          '     💬 ' +
+          post.komentarCount;
+        ctx.fillText(statsLine, innerX, cardY + cardH - 56);
+
+        // Footer watermark bawah
+        ctx.textAlign = 'center';
+        ctx.font = '400 28px ' + fontFamily;
+        ctx.fillStyle = t.footerSub;
+        ctx.fillText('Baca & kirim curhatan anonim di', W / 2, 1696);
+
+        ctx.font = '700 32px ' + fontFamily;
+        const pillText = 'curhat.in';
+        const pillW = ctx.measureText(pillText).width + 64;
+        const pillH = 62;
+        const pillX = (W - pillW) / 2;
+        const pillY = 1724;
+        drawRoundedRectPath(ctx, pillX, pillY, pillW, pillH, 31);
+        ctx.fillStyle = t.footerPillBg;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = t.footerPillBorder;
+        ctx.stroke();
+
+        ctx.fillStyle = t.footerPillText;
+        ctx.fillText(pillText, W / 2, pillY + 42);
+
+        ctx.font = '700 24px ' + fontFamily;
+        ctx.fillStyle = t.footerSub;
+        ctx.fillText('by flabsss', W / 2, pillY + pillH + 50);
+        ctx.textAlign = 'left';
+      }
+
+      function canvasToPngBlob(canvas) {
+        return new Promise((resolve) => {
+          if (typeof canvas.toBlob === 'function') {
+            canvas.toBlob((blob) => {
+              resolve(blob);
+            }, 'image/png');
+            return;
+          }
+          resolve(null);
+        });
+      }
+
+      function canUseNativeImageShare() {
+        try {
+          if (typeof navigator === 'undefined' || !navigator.share) return false;
+          if (typeof navigator.canShare !== 'function') return false;
+          const testFile = new File([''], 'curhat-in-story.png', { type: 'image/png' });
+          return navigator.canShare({ files: [testFile] });
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function openShareModal(post) {
+        activeSharePost = post;
+        clearTimeout(shareCopyTimer);
+        clearTimeout(shareDownloadTimer);
+        shareCopyBtn.textContent = 'Salin Teks';
+        shareDownloadBtn.textContent = 'Download Gambar';
+
+        if (canUseNativeImageShare()) {
+          shareNativeBtn.classList.add('visible');
+        } else {
+          shareNativeBtn.classList.remove('visible');
+        }
+
+        drawStoryCard(activeSharePost, activeShareTheme);
+        shareModal.classList.add('open');
+        shareDownloadBtn.focus();
+      }
+
+      function closeShareModal() {
+        shareModal.classList.remove('open');
+        activeSharePost = null;
+      }
+
       function mapCurhatDoc(docSnap) {
         const data = docSnap.data({ serverTimestamps: 'estimate' });
         return {
@@ -2459,10 +2993,111 @@
         if (e.target === adminAuthModal) closeAdminAuthModal();
       });
 
+      shareThemeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextTheme = btn.getAttribute('data-theme') || 'light';
+          activeShareTheme = nextTheme;
+          shareThemeBtns.forEach((b) => {
+            b.classList.toggle('active', b === btn);
+          });
+          if (activeSharePost) {
+            drawStoryCard(activeSharePost, activeShareTheme);
+          }
+        });
+      });
+
+      shareCloseBtn.addEventListener('click', closeShareModal);
+
+      shareModal.addEventListener('click', (e) => {
+        if (e.target === shareModal) closeShareModal();
+      });
+
+      shareDownloadBtn.addEventListener('click', async () => {
+        if (!activeSharePost) return;
+        const blob = await canvasToPngBlob(storyCanvas);
+        const link = document.createElement('a');
+        let objectUrl = null;
+        if (blob) {
+          objectUrl = URL.createObjectURL(blob);
+          link.href = objectUrl;
+        } else {
+          link.href = storyCanvas.toDataURL('image/png');
+        }
+        link.download = 'curhat-in-story.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        if (objectUrl) {
+          setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+        }
+
+        clearTimeout(shareDownloadTimer);
+        shareDownloadBtn.textContent = 'Tersimpan!';
+        shareDownloadTimer = setTimeout(() => {
+          shareDownloadBtn.textContent = 'Download Gambar';
+        }, 1800);
+      });
+
+      shareNativeBtn.addEventListener('click', async () => {
+        if (!activeSharePost) return;
+        const blob = await canvasToPngBlob(storyCanvas);
+        if (!blob) return;
+        try {
+          const file = new File([blob], 'curhat-in-story.png', { type: 'image/png' });
+          await navigator.share({
+            files: [file],
+            title: 'curhat.in',
+            text: 'Curhatan anonim dari curhat.in'
+          });
+        } catch (err) {
+          if (err && err.name !== 'AbortError') {
+            openAlertModal('Gagal membagikan gambar. Coba download gambar aja ya.');
+          }
+        }
+      });
+
+      shareCopyBtn.addEventListener('click', async () => {
+        if (!activeSharePost) return;
+        const textToCopy = activeSharePost.isi + '\n\n— curhat.in';
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(textToCopy);
+            copied = true;
+          }
+        } catch (e) {
+          copied = false;
+        }
+
+        if (!copied) {
+          try {
+            const temp = document.createElement('textarea');
+            temp.value = textToCopy;
+            temp.setAttribute('readonly', '');
+            temp.className = 'sr-only';
+            document.body.appendChild(temp);
+            temp.select();
+            copied = document.execCommand('copy');
+            document.body.removeChild(temp);
+          } catch (e) {
+            copied = false;
+          }
+        }
+
+        if (copied) {
+          clearTimeout(shareCopyTimer);
+          shareCopyBtn.textContent = 'Tersalin!';
+          shareCopyTimer = setTimeout(() => {
+            shareCopyBtn.textContent = 'Salin Teks';
+          }, 1800);
+        }
+      });
+
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeAlertModal();
           closeAdminAuthModal();
+          closeShareModal();
         }
       });
     </script>
