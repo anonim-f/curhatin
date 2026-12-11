@@ -1,0 +1,20 @@
+{
+  "name": "curhatin",
+  "version": "1.0.0",
+  "description": "tempat luapin isi hati, ngetik gabut, & kata-kata hari ini",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "esbuild analytics.js --bundle --outfile=dist/analytics.bundle.js --format=iife",
+    "prebuild": "mkdir -p dist"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
