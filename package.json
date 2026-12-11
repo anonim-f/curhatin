@@ -1,0 +1,18 @@
+{
+  "name": "curhatin",
+  "version": "1.0.0",
+  "description": "tempat luapin isi hati, ngetik gabut, & kata-kata hari ini",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Static HTML - no build needed'",
+    "lint": "echo 'No linter configured yet'"
+  },
+  "keywords": ["curhat", "anonim", "anonymous"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  },
+  "devDependencies": {}
+}
