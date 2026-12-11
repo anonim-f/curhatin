@@ -15,10 +15,6 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script>
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
     <style>
       *,
       *::before,
@@ -1540,6 +1536,11 @@
         return Date.now();
       }
 
+      const BULAN_INDO = [
+        'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+        'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
+      ];
+
       function formatRelativeTime(timestampMs) {
         const diffSec = Math.max(0, Math.floor((Date.now() - timestampMs) / 1000));
         if (diffSec < 60) return 'Baru saja';
@@ -1547,8 +1548,14 @@
         if (diffMin < 60) return diffMin + 'm lalu';
         const diffHour = Math.floor(diffMin / 60);
         if (diffHour < 24) return diffHour + 'j lalu';
-        const diffDay = Math.floor(diffHour / 24);
-        return diffDay + 'h lalu';
+
+        const d = new Date(timestampMs);
+        const tgl = d.getDate();
+        const bln = BULAN_INDO[d.getMonth()];
+        const thn = d.getFullYear();
+        const jam = String(d.getHours()).padStart(2, '0');
+        const mnt = String(d.getMinutes()).padStart(2, '0');
+        return tgl + ' ' + bln + ' ' + thn + ', ' + jam + ':' + mnt;
       }
 
       function createAuthorHeader(authorIsAdmin) {
@@ -3105,6 +3112,5 @@
         }
       });
     </script>
-  <script defer src="https://va.vercel-scripts.com/v1/script.js"></script>
   </body>
 </html>
